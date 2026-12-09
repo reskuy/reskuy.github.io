@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Reski Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Reski Assistant" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1290x2796.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1179x2556.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1284x2778.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1170x2532.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1125x2436.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1242x2688.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/828x1792.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1242x2208.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/750x1334.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1320x2868.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/1206x2622.png" />
+    <meta name="application-name" content="Reski Assistant" />
+    <style>html,body{color:#e4e4e7;background:#09090b;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#splash{z-index:100;background:radial-gradient(circle at 50% 42%,#1e1b4b 0,#09090b 55%);flex-direction:column;justify-content:center;align-items:center;gap:18px;transition:opacity .35s;display:flex;position:fixed;inset:0}#splash.out{opacity:0;pointer-events:none}#splash .mark{background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:24px;place-items:center;width:84px;height:84px;animation:1.8s ease-out infinite sp-pulse;display:grid;box-shadow:0 0 #6366f18c}#splash .mark svg{width:50px;height:50px}#splash h1{letter-spacing:.3px;margin:0;font-size:20px;font-weight:600}#splash .tag{color:#a1a1aa;margin:-10px 0 0;font-size:13px}#splash .bar{background:#27272a;border-radius:3px;width:140px;height:3px;overflow:hidden}#splash .bar i{background:#6366f1;border-radius:3px;width:40%;height:100%;animation:1.2s ease-in-out infinite sp-bar;display:block}#splash p{color:#a1a1aa;text-align:center;max-width:260px;min-height:18px;margin:0;font-size:13px}#splash button{color:#e4e4e7;background:#27272a;border:0;border-radius:12px;min-height:44px;padding:0 20px;font-size:15px;display:none}@keyframes sp-pulse{0%{box-shadow:0 0 #6366f180}70%{box-shadow:0 0 0 22px #6366f100}to{box-shadow:0 0 #6366f100}}@keyframes sp-bar{0%{transform:translate(-100%)}to{transform:translate(350%)}}@media (prefers-reduced-motion:reduce){#splash .mark,#splash .bar i{animation:none}}</style>
+    <script type="module" crossorigin src="./assets/index-BRSIKwbm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoKs_mpY.css">
+  </head>
+  <body>
+    <div id="splash" role="status" aria-live="polite">
+      <div class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 47V17h12.5a9 9 0 0 1 0 18H23m12.5 0L43 47" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1>Reski Assistant</h1>
+      <p class="tag">Your personal AI assistant</p>
+      <div class="bar"><i></i></div>
+      <p id="splash-msg">Loading…</p>
+      <button id="splash-retry" type="button" onclick="location.reload()">Reload</button>
+    </div>
+    <script>
+      (function () {
+        var m = document.getElementById('splash-msg'), b = document.getElementById('splash-retry');
+        setTimeout(function () { if (document.getElementById('splash')) m.textContent = 'Still loading. The connection looks slow…'; }, 5000);
+        setTimeout(function () { if (document.getElementById('splash')) b.style.display = 'inline-block'; }, 12000);
+        window.addEventListener('error', function (e) {
+          if (!document.getElementById('splash')) return;
+          m.textContent = 'Could not start the app: ' + (e.message || 'unknown error');
+          b.style.display = 'inline-block';
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (!document.getElementById('splash')) return;
+          m.textContent = 'Could not start the app: ' + ((e.reason && e.reason.message) || 'unknown error');
+          b.style.display = 'inline-block';
+        });
+      })();
+    </script>
+    <div id="app"></div>
+  </body>
+</html>
