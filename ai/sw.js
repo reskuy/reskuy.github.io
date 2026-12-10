@@ -1,5 +1,5 @@
 // Reski Assistant service worker: app shell cache (works offline) + notification clicks.
-const CACHE = 'reski-shell-v1';
+const CACHE = 'reski-shell-v2';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -25,7 +25,8 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      // no-store: skip the browser's own HTTP cache so a new deploy shows up on the very next open
+      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
@@ -38,19 +39,16 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  e.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
-    ),
-  );
+  const hashed = url.pathname.includes('/assets/'); // file names change with every build, safe to keep forever
+  const fromNet = () =>
+    fetch(req, hashed ? undefined : { cache: 'no-store' }).then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+      }
+      return res;
+    });
+  e.respondWith(hashed ? caches.match(req).then((hit) => hit || fromNet()) : fromNet().catch(() => caches.match(req)));
 });
 
 // Tapping a notification opens the app on the chat it is about.
